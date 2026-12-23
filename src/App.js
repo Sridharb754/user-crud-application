@@ -73,7 +73,7 @@ function App() {
 
   const handleedit=(user)=>{
     setname(user.firstname)
-    set email(user.email)
+    setemail(user.email)
     setphone(user.phone)
     seteditid(user.id)
   }
