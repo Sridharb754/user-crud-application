@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/user-crud-application/static/css/main.e4779bd7.css",
-    "main.js": "/user-crud-application/static/js/main.1b6e30d4.js",
+    "main.js": "/user-crud-application/static/js/main.22181640.js",
     "static/js/453.9e4728f9.chunk.js": "/user-crud-application/static/js/453.9e4728f9.chunk.js",
     "index.html": "/user-crud-application/index.html",
     "main.e4779bd7.css.map": "/user-crud-application/static/css/main.e4779bd7.css.map",
-    "main.1b6e30d4.js.map": "/user-crud-application/static/js/main.1b6e30d4.js.map",
+    "main.22181640.js.map": "/user-crud-application/static/js/main.22181640.js.map",
     "453.9e4728f9.chunk.js.map": "/user-crud-application/static/js/453.9e4728f9.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.e4779bd7.css",
-    "static/js/main.1b6e30d4.js"
+    "static/js/main.22181640.js"
   ]
 }
