@@ -1,17 +1,16 @@
+
 import './App.css';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 
 function App() {
-  // Read fetch data from API
-
   const [user, setuser] = useState([]);
   const [name, setname] = useState("");
   const [email, setemail] = useState("");
   const [phone, setphone] = useState("");
-
   const [editid, seteditid] = useState(null);
 
+  // FETCH USERS
   useEffect(() => {
     axios.get('https://fakestoreapi.com/users')
       .then((response) => {
@@ -24,9 +23,7 @@ function App() {
 
         setuser(data);
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((error) => console.log(error));
   }, []);
 
   // CREATE AND UPDATE
@@ -39,44 +36,71 @@ function App() {
       phone: phone
     };
 
-    if (editid !== null) {
-      // UPDATE
-      await axios.put(`https://fakestoreapi.com/users/${editid}`,newUser)
+    try {
+      if (editid !== null) {
+        await axios.put(
+          `https://fakestoreapi.com/users/${editid}`,
+          newUser
+        );
 
-    } else {
-      // CREATE
-      // GET, PUT, POST, DELETE
+        setuser((prev) =>
+          prev.map((u) =>
+            u.id === editid
+              ? { ...u, firstname: name, email, phone }
+              : u
+          )
+        );
 
-      const response = await axios.post(
-        "https://fakestoreapi.com/users",
-        newUser
-      );
+      } else {
+        const response = await axios.post(
+          "https://fakestoreapi.com/users",
+          newUser
+        );
 
-      setuser([
-        ...user,
-        {
-          ...user,id: response.data.id,
-          
-        }
-      ]);
+        setuser((prev) => [
+          ...prev,
+          {
+            id: response.data.id,
+            firstname: name,
+            email,
+            phone
+          }
+        ]);
+      }
+
+      setname("");
+      setemail("");
+      setphone("");
+      seteditid(null);
+
+    } catch (error) {
+      console.log(error);
     }
-    setname("")
-    setemail("")
-    setphone("")
   };
 
-  const handledelte=async(id)=>{
-   await axios.delete(`https://fakestoreapi.com/users/${id}`) // used back liertal to pass id along with user
-   setuser(user.filter((user)=>user.id !== id))
-  }
- 
+  // DELETE USER
+  const handledelte = async (id) => {
+    try {
+      await axios.delete(
+        `https://fakestoreapi.com/users/${id}`
+      );
 
-  const handleedit=(user)=>{
-    setname(user.firstname)
-    setemail(user.email)
-    setphone(user.phone)
-    seteditid(user.id)
-  }
+      setuser((prev) =>
+        prev.filter((u) => u.id !== id)
+      );
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // EDIT USER
+  const handleedit = (user) => {
+    setname(user.firstname);
+    setemail(user.email);
+    setphone(user.phone);
+    seteditid(user.id);
+  };
+
   return (
     <div className="container">
       <h1>User Crud Application</h1>
@@ -106,7 +130,10 @@ function App() {
           required
         />
 
-        <button   type="submit"  className={editid !== null ? "" : "adduser-button"}>
+        <button
+          type="submit"
+          className={editid !== null ? "" : "adduser-button"}
+        >
           {editid !== null ? "Update user" : "Add user"}
         </button>
       </form>
@@ -116,7 +143,7 @@ function App() {
           <tr>
             <th>Name</th>
             <th>Email</th>
-            <th>phone</th>
+            <th>Phone</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -128,16 +155,23 @@ function App() {
               <td>{user.email}</td>
               <td>{user.phone}</td>
               <td>
-                <button onClick={()=>handleedit(user)}>Edit</button>
-                <button className='del-button'  onClick={()=>handledelte(user.id)}>delete</button>
+                <button onClick={() => handleedit(user)}>
+                  Edit
+                </button>
+
+                <button
+                  className="del-button"
+                  onClick={() => handledelte(user.id)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
-        </tbody>                 
+        </tbody>
       </table>
     </div>
   );
 }
 
 export default App;
-
