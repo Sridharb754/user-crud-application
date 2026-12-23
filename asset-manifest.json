@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/user-crub-application/static/css/main.9fd1f688.css",
-    "main.js": "/user-crub-application/static/js/main.685cd836.js",
-    "static/js/453.9e4728f9.chunk.js": "/user-crub-application/static/js/453.9e4728f9.chunk.js",
-    "static/media/logo.svg": "/user-crub-application/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
-    "index.html": "/user-crub-application/index.html",
-    "main.9fd1f688.css.map": "/user-crub-application/static/css/main.9fd1f688.css.map",
-    "main.685cd836.js.map": "/user-crub-application/static/js/main.685cd836.js.map",
-    "453.9e4728f9.chunk.js.map": "/user-crub-application/static/js/453.9e4728f9.chunk.js.map"
+    "main.css": "/user-crud-application/static/css/main.9fd1f688.css",
+    "main.js": "/user-crud-application/static/js/main.3c3354f4.js",
+    "static/js/453.9e4728f9.chunk.js": "/user-crud-application/static/js/453.9e4728f9.chunk.js",
+    "static/media/logo.svg": "/user-crud-application/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
+    "index.html": "/user-crud-application/index.html",
+    "main.9fd1f688.css.map": "/user-crud-application/static/css/main.9fd1f688.css.map",
+    "main.3c3354f4.js.map": "/user-crud-application/static/js/main.3c3354f4.js.map",
+    "453.9e4728f9.chunk.js.map": "/user-crud-application/static/js/453.9e4728f9.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.9fd1f688.css",
-    "static/js/main.685cd836.js"
+    "static/js/main.3c3354f4.js"
   ]
 }
