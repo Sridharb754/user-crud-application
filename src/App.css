@@ -7,8 +7,9 @@ body{
   width:80%;
   margin: 40px auto;
   padding:20px;
-  background-color:white;
+  background-color:white;;
   border-radius: 10px;
+  border:1px solid black;
 }
 
 h1{
@@ -29,7 +30,7 @@ input{
 button{
   padding:10px;
   background-color: blue;
-  color:white;
+  color:#ffffff;
   border:none;
   border-radius: 5px;
   cursor:pointer;
@@ -44,10 +45,21 @@ table{
   th,td{
     border:1px solid #ddd;
     padding:12px;
-    text-align: center;;
+    text-align: center;
   }
 
   th{
     background-color: blue;
     color:white;
+    gap:10px;
   }
+  .del-button{
+    background-color: red;
+    color:white;
+  }
+  .adduser-button{
+    background-color: green;
+    color:white;;
+  }
+
+
